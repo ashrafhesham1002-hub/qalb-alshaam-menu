@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no" />
   <title>قلب الشام | Qalb Alshaam Menu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,7 +15,6 @@
       --surface-2: #221f1c;
       --gold: #f5b95b;
       --orange: #e86a24;
-      --red: #c62828;
       --text: #f7f3ed;
       --muted: #b8afa4;
       --border: rgba(245, 185, 91, 0.22);
@@ -79,7 +79,6 @@
     .phones { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; color: var(--gold); }
     .phones span { background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; direction: ltr; }
 
-
     .controls-bar {
       max-width: 1120px;
       margin: 10px auto 12px;
@@ -117,176 +116,113 @@
       color: #14100c;
       border-color: transparent;
     }
-    .compact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+
+    a[href^="tel"], .phones, .phones span, .wa-btn, .price, .order-badge, .compact-name, .item-name {
+      color: inherit;
+      text-decoration: none;
     }
+    .phones span { color: var(--gold) !important; -webkit-text-fill-color: var(--gold); }
+    .price { color: var(--gold) !important; -webkit-text-fill-color: var(--gold); }
+    .wa-btn { color: #082112 !important; -webkit-text-fill-color: #082112; }
+
+    .compact-list { display: flex; flex-direction: column; gap: 4px; }
     .compact-row {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border: 1px solid rgba(245, 185, 91, 0.14);
+      border-radius: 8px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .compact-name { font-weight: 800; font-size: 0.92rem; }
-
-    .tabs {
-      max-width: 1120px;
-      margin: 10px auto 18px;
-      padding: 0 16px;
-      display: flex;
       gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: thin;
     }
-
-    .tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.88rem;
+    .compact-name {
       font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .compact-row .variants { flex-wrap: nowrap; gap: 4px; flex-shrink: 0; }
+    .compact-row .variant-btn { padding: 4px 7px; font-size: 0.74rem; border-radius: 7px; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; } }
+    .card {
+      background: linear-gradient(180deg, var(--surface-2) 0%, #141210 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .item-name { font-weight: 900; font-size: 0.96rem; color: var(--gold); margin-bottom: 4px; line-height: 1.3; }
+
+    .gps-box {
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .gps-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; color: var(--muted); }
+    .gps-btn {
+      background: rgba(245, 185, 91, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold) !important;
+      -webkit-text-fill-color: var(--gold);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.2s;
     }
+    .gps-status { font-size: 0.78rem; color: var(--muted); word-break: break-word; }
+    .gps-clear { background: transparent; border: none; color: #ff9d76; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; padding: 0; align-self: flex-start; }
 
-    .tab.active, .tab:hover {
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: #14100c;
-      border-color: transparent;
-    }
+    .tabs { max-width: 1120px; margin: 10px auto 18px; padding: 0 16px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+    .tab { border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 8px 14px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .tab.active, .tab:hover { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #14100c; border-color: transparent; }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
     .section-title { margin: 24px 0 12px; font-size: 1.2rem; font-weight: 800; color: var(--gold); border-right: 4px solid var(--orange); padding-right: 10px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-
-    .card {
-      background: linear-gradient(180deg, var(--surface) 0%, #141210 100%);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .item-name { font-weight: 800; font-size: 1rem; margin-bottom: 8px; }
     .variants { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    .variant-btn {
-      background: var(--surface-2);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      transition: 0.15s;
-    }
-
+    .variant-btn { background: var(--surface-2); border: 1px solid rgba(255,255,255,0.08); color: var(--text); border-radius: 10px; padding: 6px 10px; font-family: inherit; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: 0.15s; }
     .variant-btn:hover { border-color: var(--gold); background: rgba(245, 185, 91, 0.14); }
     .price { color: var(--gold); font-weight: 800; }
 
-    .cart-bar {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      z-index: 40;
-      background: rgba(20, 17, 14, 0.96);
-      border-top: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: rgba(20, 17, 14, 0.96); border-top: 1px solid var(--border); padding: 12px 16px; }
     .cart-bar-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #14100c; border: none; border-radius: 12px; padding: 10px 18px; font-family: inherit; font-weight: 900; font-size: 0.95rem; cursor: pointer; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: #14100c;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 18px;
-      font-family: inherit;
-      font-weight: 900;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.72);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 50;
-      padding: 16px;
-    }
-
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
     .modal-backdrop.open { display: flex; }
-
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
+    .modal { width: 100%; max-width: 520px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
     .cart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.9rem; }
     .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-weight: 800; cursor: pointer; }
 
-
     .mode-box { margin-top: 12px; display: flex; gap: 8px; }
-    .mode-btn {
-      flex: 1;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .mode-btn.active {
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: #14100c;
-      border-color: transparent;
-    }
-    .delivery-note {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      color: var(--gold);
-      background: rgba(245, 185, 91, 0.1);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-    }
+    .mode-btn { flex: 1; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 10px; font-family: inherit; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .mode-btn.active { background: linear-gradient(135deg, var(--orange), var(--gold)); color: #14100c; border-color: transparent; }
+    .delivery-note { margin-top: 10px; font-size: 0.84rem; color: var(--gold); background: rgba(245, 185, 91, 0.1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
 
     .field { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
     .field label { font-size: 0.85rem; color: var(--muted); }
     .field input, .field textarea { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 11px; font-family: inherit; }
 
     .wa-btn { width: 100%; margin-top: 14px; background: var(--wa); color: #082112; border: none; border-radius: 12px; padding: 12px; font-family: inherit; font-size: 1rem; font-weight: 900; cursor: pointer; }
-    .notice { margin-top: 10px; font-size: 0.82rem; color: var(--gold); background: rgba(245, 185, 91, 0.1); border: 1px dashed var(--border); padding: 8px 10px; border-radius: 10px; }
   </style>
 </head>
 <body>
@@ -308,7 +244,7 @@
     <div class="phones">
       <span>01096950080</span>
       <span>01017051070</span>
-      <span>01096461218 (واتساب)</span>
+      <span>01096461218 • واتساب</span>
       <span>01070708340</span>
     </div>
   </div>
@@ -348,10 +284,17 @@
       <div class="field" id="addressField">
         <label>العنوان / التفاصيل</label>
         <textarea id="customerAddress" rows="2" placeholder="المنطقة، الشارع، رقم الدور، أو أي ملاحظات"></textarea>
+        <div class="gps-box" id="gpsBox">
+          <div class="gps-header">
+            <span>📍 لوكيشن جوجل ماب (اختياري)</span>
+            <button type="button" class="gps-btn" id="getGpsBtn">تحديد موقعي GPS</button>
+          </div>
+          <div class="gps-status" id="gpsStatus">لم يتم إرفاق موقع جوجل ماب بعد.</div>
+          <button type="button" class="gps-clear" id="clearGpsBtn" style="display:none;">إزالة الموقع</button>
+        </div>
       </div>
       <div class="delivery-note" id="deliveryNotice">🚚 تنبيه: سعر التوصيل يحدده المطعم في رد إتمام الطلب على واتساب.</div>
 
-      
       <button class="wa-btn" id="sendWhatsAppBtn">إرسال الأوردر على واتساب (01096461218)</button>
     </div>
   </div>
@@ -621,15 +564,13 @@
     let compactView = true;
     let searchQuery = "";
     let cart = [];
-    let orderMode = "delivery"; // "delivery" | "pickup"
+    let orderMode = "delivery";
     let includeSiteNotice = true;
+    let gpsLink = "";
 
     function getTodayKey() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
 
     function getNextDailyOrderNumber() {
@@ -643,110 +584,58 @@
       const today = getTodayKey();
       const nextNum = getNextDailyOrderNumber();
       localStorage.setItem("qalb_order_counter", JSON.stringify({ date: today, count: nextNum }));
-  
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderMenu();
-    });
-
-    document.getElementById("compactBtn").addEventListener("click", (e) => {
-      compactView = !compactView;
-      e.target.classList.toggle("active", compactView);
-      e.target.textContent = compactView ? "عرض سريع (بدون تمرير طويل)" : "عرض بطاقات (شبكي)";
-      renderMenu();
-    });
-
-    renderOrderBadge();
+      renderOrderBadge();
       return nextNum;
     }
 
-    function formatOrderCode(num) {
-      return `#${String(num).padStart(3, "0")}`;
-    }
+    function formatOrderCode(num) { return `#${String(num).padStart(3, "0")}`; }
 
     function renderOrderBadge() {
-      const previewNum = getNextDailyOrderNumber();
-      document.getElementById("dailyOrderBadge").textContent = `أوردر اليوم: ${formatOrderCode(previewNum)}`;
+      document.getElementById("dailyOrderBadge").textContent = `أوردر اليوم: ${formatOrderCode(getNextDailyOrderNumber())}`;
     }
 
     function renderTabs() {
       const tabsEl = document.getElementById("tabs");
       const categories = [...MENU_DATA.map(c => c.category), "الكل"];
-      tabsEl.innerHTML = categories.map(cat => `
-        <button class="tab ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>
-      `).join("");
-
-      tabsEl.querySelectorAll(".tab").forEach(btn => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderTabs();
-          renderMenu();
-        });
-      });
+      tabsEl.innerHTML = categories.map(cat => `<button class="tab ${cat === activeCategory ? "active" : ""}" data-cat="${cat}">${cat}</button>`).join("");
+      tabsEl.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.cat;
+        renderTabs();
+        renderMenu();
+      }));
     }
 
     function renderMenu() {
       const container = document.getElementById("menuContainer");
       const q = searchQuery.trim().toLowerCase();
-      let sections = activeCategory === "الكل"
-        ? MENU_DATA
-        : MENU_DATA.filter(c => c.category === activeCategory);
-
+      let sections = activeCategory === "الكل" ? MENU_DATA : MENU_DATA.filter(c => c.category === activeCategory);
       if (q) {
         sections = MENU_DATA.map(sec => ({
           category: sec.category,
-          items: sec.items.filter(item =>
-            item.name.toLowerCase().includes(q) ||
-            item.variants.some(v => v.label.toLowerCase().includes(q))
-          )
+          items: sec.items.filter(item => item.name.toLowerCase().includes(q) || item.variants.some(v => v.label.toLowerCase().includes(q)))
         })).filter(sec => sec.items.length > 0);
       }
-
       if (!sections.length) {
         container.innerHTML = `<p style="color:var(--muted);padding:16px 0;">لا توجد أصناف مطابقة للبحث.</p>`;
         return;
       }
-
-      container.innerHTML = sections.map(sec => {
-        if (compactView) {
-          return `
-            <h2 class="section-title">${sec.category} (${sec.items.length})</h2>
-            <div class="compact-list">
-              ${sec.items.map(item => `
-                <div class="compact-row">
-                  <div class="compact-name">${item.name}</div>
-                  <div class="variants">
-                    ${item.variants.map(v => `
-                      <button class="variant-btn" onclick='addToCart(${JSON.stringify(item.name)}, ${JSON.stringify(v.label)}, ${v.price})'>
-                        <span>${v.label}</span>
-                        <span class="price">${v.price} ج</span>
-                      </button>
-                    `).join("")}
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-          `;
-        }
-        return `
-          <h2 class="section-title">${sec.category}</h2>
-          <div class="grid">
-            ${sec.items.map(item => `
-              <div class="card">
-                <div class="item-name">${item.name}</div>
-                <div class="variants">
-                  ${item.variants.map(v => `
-                    <button class="variant-btn" onclick='addToCart(${JSON.stringify(item.name)}, ${JSON.stringify(v.label)}, ${v.price})'>
-                      <span>${v.label}</span>
-                      <span class="price">${v.price} ج</span>
-                    </button>
-                  `).join("")}
-                </div>
+      container.innerHTML = sections.map(sec => `
+        <h2 class="section-title">${sec.category} (${sec.items.length})</h2>
+        <div class="${compactView ? "compact-list" : "grid"}">
+          ${sec.items.map(item => `
+            <div class="${compactView ? "compact-row" : "card"}">
+              <div class="${compactView ? "compact-name" : "item-name"}">${item.name}</div>
+              <div class="variants">
+                ${item.variants.map(v => `
+                  <button class="variant-btn" onclick='addToCart(${JSON.stringify(item.name)}, ${JSON.stringify(v.label)}, ${v.price})'>
+                    <span>${v.label}</span><span class="price">${v.price} ج</span>
+                  </button>
+                `).join("")}
               </div>
-            `).join("")}
-          </div>
-        `;
-      }).join("");
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
     }
 
     function addToCart(name, variant, price) {
@@ -769,122 +658,91 @@
     function renderCartBar() {
       const totalQty = cart.reduce((s, i) => s + i.qty, 0);
       const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      document.getElementById("cartSummary").textContent = totalQty
-        ? `السلة: ${totalQty} صنف — الإجمالي: ${totalPrice} ج`
-        : "السلة فارغة — اضغط على أي صنف لإضافته";
+      document.getElementById("cartSummary").textContent = totalQty ? `السلة: ${totalQty} صنف — الإجمالي: ${totalPrice} ج` : "السلة فارغة — اضغط على أي صنف لإضافته";
     }
 
     function renderCartModal() {
       const list = document.getElementById("cartItems");
       const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
-      if (!cart.length) {
-        list.innerHTML = `<p style="color:var(--muted);">السلة فارغة حالياً.</p>`;
-      } else {
-        list.innerHTML = cart.map(item => `
-          <div class="cart-row">
-            <div>
-              <strong>${item.name}</strong> <span style="color:var(--muted);">(${item.variant})</span><br>
-              <small class="price">${item.price * item.qty} ج</small>
-            </div>
-            <div class="qty-controls">
-              <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
-            </div>
+      list.innerHTML = cart.length ? cart.map(item => `
+        <div class="cart-row">
+          <div><strong>${item.name}</strong> <span style="color:var(--muted);">(${item.variant})</span><br><small class="price">${item.price * item.qty} ج</small></div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
           </div>
-        `).join("");
-      }
+        </div>
+      `).join("") : `<p style="color:var(--muted);">السلة فارغة حالياً.</p>`;
       document.getElementById("cartTotal").textContent = `الإجمالي: ${totalPrice} ج`;
     }
 
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      renderCartModal();
-      document.getElementById("cartModal").classList.add("open");
-    });
-
-    document.getElementById("closeCartBtn").addEventListener("click", () => {
-      document.getElementById("cartModal").classList.remove("open");
-    });
-
-    function updateOrderModeUI() {
-      const deliveryBtn = document.getElementById("modeDeliveryBtn");
-      const pickupBtn = document.getElementById("modePickupBtn");
-      const addressField = document.getElementById("addressField");
-      const deliveryNotice = document.getElementById("deliveryNotice");
-
-      if (orderMode === "pickup") {
-        pickupBtn.classList.add("active");
-        deliveryBtn.classList.remove("active");
-        addressField.style.display = "none";
-        deliveryNotice.style.display = "none";
-        includeSiteNotice = false;
+    function renderGpsStatus() {
+      const statusEl = document.getElementById("gpsStatus");
+      const clearBtn = document.getElementById("clearGpsBtn");
+      if (gpsLink) {
+        statusEl.textContent = `تم إرفاق الموقع: ${gpsLink}`;
+        clearBtn.style.display = "inline-block";
       } else {
-        deliveryBtn.classList.add("active");
-        pickupBtn.classList.remove("active");
-        addressField.style.display = "flex";
-        deliveryNotice.style.display = "block";
-        includeSiteNotice = true;
+        statusEl.textContent = "لم يتم إرفاق موقع جوجل ماب بعد.";
+        clearBtn.style.display = "none";
       }
     }
 
-    document.getElementById("modeDeliveryBtn").addEventListener("click", () => {
-      orderMode = "delivery";
-      updateOrderModeUI();
+    function updateOrderModeUI() {
+      const isPickup = orderMode === "pickup";
+      document.getElementById("modePickupBtn").classList.toggle("active", isPickup);
+      document.getElementById("modeDeliveryBtn").classList.toggle("active", !isPickup);
+      document.getElementById("addressField").style.display = isPickup ? "none" : "flex";
+      document.getElementById("deliveryNotice").style.display = isPickup ? "none" : "block";
+      includeSiteNotice = !isPickup;
+      if (isPickup) gpsLink = "";
+      renderGpsStatus();
+    }
+
+    document.getElementById("getGpsBtn").addEventListener("click", () => {
+      if (!navigator.geolocation) return alert("المتصفح لا يدعم تحديد الموقع GPS.");
+      const btn = document.getElementById("getGpsBtn");
+      btn.textContent = "جاري التحديد...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          gpsLink = `https://maps.google.com/?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+          renderGpsStatus();
+          btn.textContent = "تحديث موقعي GPS";
+        },
+        () => {
+          alert("تعذر الوصول للموقع. يمكنك إرسال الطلب بدون موقع أو كتابة العنوان يدوياً.");
+          btn.textContent = "تحديد موقعي GPS";
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
     });
 
-    document.getElementById("modePickupBtn").addEventListener("click", () => {
-      orderMode = "pickup";
-      updateOrderModeUI();
-    });
+    document.getElementById("clearGpsBtn").addEventListener("click", () => { gpsLink = ""; renderGpsStatus(); });
+    document.getElementById("openCartBtn").addEventListener("click", () => { renderCartModal(); document.getElementById("cartModal").classList.add("open"); });
+    document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartModal").classList.remove("open"));
+    document.getElementById("modeDeliveryBtn").addEventListener("click", () => { orderMode = "delivery"; updateOrderModeUI(); });
+    document.getElementById("modePickupBtn").addEventListener("click", () => { orderMode = "pickup"; updateOrderModeUI(); });
 
     document.getElementById("sendWhatsAppBtn").addEventListener("click", () => {
-      if (!cart.length) {
-        alert("أضف أصنافاً إلى السلة أولاً.");
-        return;
-      }
-      const orderNum = commitDailyOrderNumber();
-      const orderCode = formatOrderCode(orderNum);
+      if (!cart.length) return alert("أضف أصنافاً إلى السلة أولاً.");
+      const orderCode = formatOrderCode(commitDailyOrderNumber());
       const name = document.getElementById("customerName").value.trim() || "غير محدد";
-      const address = orderMode === "pickup"
-        ? "استلام من المطعم"
-        : (document.getElementById("customerAddress").value.trim() || "غير محدد");
+      const address = document.getElementById("customerAddress").value.trim() || "غير محدد";
       const totalPrice = cart.reduce((s, i) => s + i.qty * i.price, 0);
-
       const lines = [];
-      if (includeSiteNotice) {
-        lines.push(`⚠️ تنبيه: هذا الأوردر من الموقع الإلكتروني`);
-      }
-      lines.push(
-        `🧾 رقم الأوردر اليومي: ${orderCode}`,
-        `📅 التاريخ: ${getTodayKey()}`,
-        `📦 نوع الطلب: ${orderMode === "pickup" ? "استلام من المطعم" : "توصيل للمنزل"}`,
-        `👤 الاسم: ${name}`
-      );
+      if (includeSiteNotice) lines.push("⚠️ تنبيه: هذا الأوردر من الموقع الإلكتروني");
+      lines.push(`🧾 رقم الأوردر اليومي: ${orderCode}`, `📅 التاريخ: ${getTodayKey()}`, `📦 نوع الطلب: ${orderMode === "pickup" ? "استلام من المطعم" : "توصيل للمنزل"}`, `👤 الاسم: ${name}`);
       if (orderMode === "delivery") {
         lines.push(`📍 العنوان/ملاحظات: ${address}`);
+        if (gpsLink) lines.push(`🗺️ موقع جوجل ماب: ${gpsLink}`);
       }
-      lines.push(
-        `--------------------`,
-        ...cart.map(i => `• ${i.name} (${i.variant}) × ${i.qty} = ${i.qty * i.price} ج`),
-        `--------------------`,
-        `💰 الإجمالي: ${totalPrice} ج`
-      );
-      if (orderMode === "delivery") {
-        lines.push(`🚚 تنبيه: سعر التوصيل يحدده المطعم في رد إتمام الطلب على واتساب.`);
-      }
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
-      window.open(url, "_blank");
+      lines.push("--------------------", ...cart.map(i => `• ${i.name} (${i.variant}) × ${i.qty} = ${i.qty * i.price} ج`), "--------------------", `💰 الإجمالي: ${totalPrice} ج`);
+      if (orderMode === "delivery") lines.push("🚚 تنبيه: سعر التوصيل يحدده المطعم في رد إتمام الطلب على واتساب.");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
     });
 
-    updateOrderModeUI();
-
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderMenu();
-    });
-
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderMenu(); });
     document.getElementById("compactBtn").addEventListener("click", (e) => {
       compactView = !compactView;
       e.target.classList.toggle("active", compactView);
@@ -892,6 +750,7 @@
       renderMenu();
     });
 
+    updateOrderModeUI();
     renderOrderBadge();
     renderTabs();
     renderMenu();
